@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#10141d">
-  <meta name="description" content="Explore Raj Srivastav’s ASCII base camp. A BS Economics student at IISER Bhopal working on market regimes, factor research and quantum portfolio optimisation.">
+  <meta name="description" content="Explore Raj Srivastav’s research in quantitative finance and economics, from news sentiment and NIFTY 50 market regimes to quantum portfolio selection.">
   <title>Raj’s Realm — Raj Srivastav</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="preload" href="assets/fonts/camp-display.woff" as="font" type="font/woff" crossorigin>
@@ -60,7 +60,7 @@
             <p class="eyebrow player-tag"><span class="pixel-diamond" aria-hidden="true"></span>Player profile</p>
             <h1 id="hero-name"><span>Raj</span> <span>Srivastav</span></h1>
             <p class="hero-role">Economics <span aria-hidden="true">×</span><span class="sr-only">and</span> Quantitative Finance</p>
-            <p class="hero-bio">I study economics at IISER Bhopal, where I test trading signals and explore how markets change.</p>
+            <p class="hero-bio">I study economics at IISER Bhopal. I research equity signals at WorldQuant BRAIN and public policy at Krea University.</p>
             <div class="hero-actions">
               <a class="action gold" href="#quests"><i class="icon book" aria-hidden="true"></i>Explore quests</a>
               <a class="action outline" href="assets/Raj_Srivastav_Resume.pdf" download="Raj_Srivastav_Resume.pdf" aria-label="Download résumé"><i class="icon download" aria-hidden="true"></i><span class="cv-long">Download résumé</span><span class="cv-short">Résumé PDF</span></a>
@@ -102,22 +102,51 @@
       </div>
       <p class="sr-only" id="filter-result" role="status" aria-live="polite"></p>
       <div class="quest-grid">
+        <details class="quest-card azure" data-category="research" id="news-quest">
+          <summary>
+            <img class="quest-art" src="assets/news.png" width="300" height="112" alt="">
+            <span class="card-copy">
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Machine learning</span>
+              <strong class="card-title">Stock Market News Prediction</strong>
+              <span class="card-description">Can news sentiment and prices help rank stocks by tomorrow’s return?</span>
+              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+            </span>
+          </summary>
+          <div class="field-content">
+            <h3>From headlines to a ranking</h3>
+            <p>I trained a random forest with 300 trees on news sentiment and price data for ten S&amp;P 500 stocks. I compared predicted and actual next-day rankings using Spearman’s rank correlation in 60-day walk-forward tests.</p>
+            <h3>How the top five performed</h3>
+            <p>I gave less weight to more volatile stocks among the top five. Over 733 trading days from 2022 to 2024, the portfolio’s compound annual growth rate (CAGR) in the backtest was 30.07% before costs. The equal-weight benchmark grew at 27.24% a year.</p>
+            <p class="methods">scikit-learn · pandas · Natural language processing</p>
+            <a class="detail-link" href="https://github.com/raj-srivastav28/STOCK-MARKET-NEWS-PREDICTION" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View news model on GitHub</a>
+            <section class="challenge" hidden>
+              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Weigh the risk</h3>
+              <p>I weight each stock by the inverse of its volatility. Stock A is twice as volatile as stock B. How much weight should A get compared with B?</p>
+              <div class="answers" role="group" aria-label="Choose stock A’s relative weight">
+                <button type="button" data-solution="Doubling volatility halves the weight. If B gets 20% of the portfolio, A gets 10%.">Half</button>
+                <button type="button" data-hint="Equal weights would ignore the difference in volatility. Try again.">Same</button>
+                <button type="button" data-hint="An inverse weight gets smaller as volatility rises. Try again.">Twice</button>
+              </div>
+              <p class="feedback" role="status"></p>
+            </section>
+          </div>
+        </details>
         <details class="quest-card sage" data-category="research" id="market-quest">
           <summary>
             <img class="quest-art" src="assets/market.png" width="300" height="112" alt="">
             <span class="card-copy">
               <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quant research</span>
-              <strong class="card-title">NIFTY 50 Market Regimes</strong>
-              <span class="card-description">Can a risk switch protect a momentum strategy when the market turns volatile?</span>
+              <strong class="card-title">NIFTY 50 Market Regime Detection</strong>
+              <span class="card-description">Does trading less during market stress reduce a momentum strategy’s drawdown?</span>
               <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
             </span>
           </summary>
           <div class="field-content">
-            <h3>How I measured stress</h3>
-            <p>I aligned NIFTY 50 spot, futures and options data across 228,614 minutes. A Kalman filter smoothed price drift. I then used six signals to identify five market states and ranked them by hedging demand and dealer stress.</p>
-            <h3>What the switch cost</h3>
-            <p>My strategy followed the previous minute’s price move. Pausing trades avoided ₹3,496 in losses but missed ₹13,391 in gains. The original backtest used the same data for training and evaluation, and excluded trading costs.</p>
-            <p class="methods">Python · Polars · Hidden Markov model</p>
+            <h3>Measuring market stress</h3>
+            <p>I combined 228,614 one-minute bars of NIFTY 50 spot, futures and options data. I used a Kalman filter and a five-state Gaussian hidden Markov model to classify market stress.</p>
+            <h3>What changed with position size?</h3>
+            <p>Adjusting exposure based on the market regime made little difference to drawdown. I also found look-ahead bias. Fitting the model to the full sample let later observations influence earlier decisions.</p>
+            <p class="methods">Polars · hmmlearn · FilterPy</p>
             <a class="detail-link" href="https://github.com/raj-srivastav28/Market_Regime_Detection" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View market model on GitHub</a>
             <section class="challenge" hidden>
               <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Size the trade</h3>
@@ -136,17 +165,17 @@
             <img class="quest-art" src="assets/quantum.png" width="300" height="112" alt="">
             <span class="card-copy">
               <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quantum finance</span>
-              <strong class="card-title">QAOA Portfolio Constructor</strong>
+              <strong class="card-title">QAOA Portfolio Optimization</strong>
               <span class="card-description">Which four of twelve NIFTY 50 stocks best balance risk and return?</span>
               <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
             </span>
           </summary>
           <div class="field-content">
-            <h3>Four stocks, equal weights</h3>
-            <p>For Qiskit Fall Fest 2026 at IISER Bhopal, I built a quantum circuit to select four stocks from twelve. I used 2024–25 prices to estimate risk and return, then checked every possible selection to find the best portfolio.</p>
-            <h3>What the simulation found</h3>
-            <p>With two layers, the QAOA circuit picked exactly four stocks in 60.3% of samples. Just 0.123% matched the best portfolio. Three classical methods found it in milliseconds on this problem.</p>
-            <p class="methods">Python · Qiskit · QAOA · Classical benchmarks</p>
+            <h3>Choosing four stocks</h3>
+            <p>I used Qiskit to encode a mean-variance portfolio problem for the Quantum Approximate Optimization Algorithm (QAOA). I checked all 4,096 possible subsets of twelve stocks and compared QAOA with four classical methods.</p>
+            <h3>What changed with circuit depth?</h3>
+            <p>I simulated three circuit depths without noise. With one layer, 44.7% of samples contained exactly four stocks. With three, that rose to 61.6%. The test measures how often a sample met the four-stock rule.</p>
+            <p class="methods">Qiskit · NumPy · SciPy</p>
             <a class="detail-link" href="https://github.com/raj-srivastav28/qaoa_portfolio" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View portfolio code on GitHub</a>
             <section class="challenge" hidden>
               <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Count the portfolios</h3>
@@ -164,20 +193,32 @@
           <summary>
             <img class="quest-art" src="assets/campus.png" width="300" height="112" alt="">
             <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Campus leadership</span>
-              <strong class="card-title">Arbitrage at Armageddon</strong>
-              <span class="card-description">Planning a student finance programme that turns market concepts into games.</span>
-              <span class="card-action">Read field notes <i class="icon plus" aria-hidden="true"></i></span>
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Jun 2026 – Present</span>
+              <strong class="card-title">Coordinator at Arbitrage</strong>
+              <span class="card-description">I organise quantitative finance workshops and industry talks for students at IISER Bhopal.</span>
+              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
             </span>
           </summary>
           <div class="field-content">
-            <h3>My role</h3>
-            <p>As a coordinator of Arbitrage at IISER Bhopal, I helped plan the club’s Armageddon programme and prepare its event budget.</p>
-            <h3>The programme</h3>
-            <p>We proposed a guest talk, an Estimathon, a simulated online trading competition and Market Maestro with the Coding Club. Each gives students a different way to work with uncertainty, from estimating an unfamiliar quantity to allocating virtual capital.</p>
-            <h3>Behind the scenes</h3>
-            <p>The budget links each request to a specific part of the experience, including speaker travel, refreshments for the Estimathon and prize money for the trading event.</p>
-            <p class="methods">Event planning · Budgeting · Student coordination</p>
+            <h3>Arbitrage Quant Club · IISER Bhopal</h3>
+            <p>As coordinator, I organise workshops where students can explore quantitative finance. I also arrange talks with industry professionals so students can ask how they use these methods at work.</p>
+            <p class="methods">Quantitative finance · Workshops · Industry talks</p>
+          </div>
+        </details>
+        <details class="quest-card rose" data-category="campus" id="outreach-quest">
+          <summary>
+            <img class="quest-art" src="assets/outreach.png" width="300" height="112" alt="">
+            <span class="card-copy">
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Oct 2025 – Apr 2026</span>
+              <strong class="card-title">Head of Outreach &amp; PR</strong>
+              <span class="card-description">I led publicity for technical events at IISER Bhopal’s Computing and Networking Council.</span>
+              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+            </span>
+          </summary>
+          <div class="field-content">
+            <h3>Computing and Networking Council · IISER Bhopal</h3>
+            <p>I led publicity for the council’s technical events. I coordinated outreach to industry professionals and student clubs to bring them into the campus programme.</p>
+            <p class="methods">Public relations · Technical events · Student outreach</p>
           </div>
         </details>
       </div>
@@ -194,19 +235,52 @@
                 <img src="assets/wanderer.png" width="80" height="84" alt="A green-cloaked pixel adventurer" loading="lazy">
               </button>
             </div>
-            <div class="character-text"><strong>Raj Srivastav</strong><span>BS Economics</span><span>IISER Bhopal · India</span></div>
+            <div class="character-text">
+              <strong>Raj Srivastav</strong>
+              <span>BS Economics · IISER Bhopal</span>
+              <span>2024 – 2028</span>
+              <span>Minor in Data Science and Engineering</span>
+            </div>
           </div>
-          <p>I like questions I can put to a test. In finance, that means following a trading idea from its economic intuition through to the prices and costs it would actually face.</p>
+          <p class="runner">When I'm not exploring markets or working with data, you'll probably find me out running. I enjoy long-distance running, with a current 10K personal record of <strong><time datetime="PT1H4M10S">1:04:10</time></strong>. For me, running is about consistency, patience, and pushing my limits.</p>
+          <h3 class="awards-label">Achievements</h3>
+          <ul class="awards">
+            <li><strong>IBM Qiskit Fall Fest Hackathon 2026</strong><span>Second runner-up with Team Qt at IISER Bhopal.</span></li>
+            <li><strong>International Quant Championship 2025</strong><span>Stage 1 · 1,322 of 76,000+ (top 2%)</span><span>Stage 2 · 1,925 of 8,000</span></li>
+            <li><strong>Global Alpha Competition 2025</strong><span>Ranked 329 of 4,000 participants.</span></li>
+          </ul>
         </div>
         <div class="character-record">
-          <h3>Education &amp; experience</h3>
+          <h3>Research experience</h3>
           <dl class="record-list">
-            <div><dt>Education</dt><dd><strong>BS Economics</strong><span>IISER Bhopal · 2024 batch</span></dd></div>
-            <div><dt>Research</dt><dd><strong>Equity signals &amp; portfolio construction</strong><span>Factor research in WorldQuant BRAIN and experiments with QAOA.</span></dd></div>
-            <div><dt>Leadership</dt><dd><strong>Arbitrage &amp; Computing and Networking Council</strong><span>Club coordinator at Arbitrage and core committee member of the council.</span></dd></div>
+            <div>
+              <dt>WorldQuant BRAIN<span>May 2025 – Present</span></dt>
+              <dd>
+                <strong>Research Consultant (part-time)</strong>
+                <span>I develop equity signals in Python and test turnover and drawdown across markets. In backtests, the signals averaged a Sharpe ratio of 1.8 with BRAIN fitness above 1.0.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>Krea University<span>Oct 2026 – Present</span></dt>
+              <dd>
+                <strong>Research Assistant</strong>
+                <span>With Dr Rohan Ravindra Gudibande, I build datasets and design econometric studies of public policy. I examine which assumptions support causal conclusions.</span>
+              </dd>
+            </div>
+            <div>
+              <dt>AQUA (Advanced Quantitative Analytics)<span>Aug 2025 – Jun 2026</span></dt>
+              <dd>
+                <strong>Quantitative Researcher Intern</strong>
+                <span>I compared CAPM and Fama–French factor models with LSTM networks for return prediction. I tested an equity strategy on the 50 largest S&amp;P 500 stocks.</span>
+              </dd>
+            </div>
           </dl>
           <h3 class="toolkit-label">Research toolkit</h3>
-          <ul class="toolkit"><li>Python</li><li>Stata</li><li>Qiskit</li><li>Econometrics</li><li>Backtesting</li><li>Factor modelling</li></ul>
+          <ul class="toolkit">
+            <li>Python</li><li>SQL</li><li>R</li><li>C++</li><li>NumPy</li><li>pandas</li><li>Polars</li><li>SciPy</li><li>Git</li>
+            <li>scikit-learn</li><li>TensorFlow</li><li>statsmodels</li><li>hmmlearn</li><li>NLP</li><li>Qiskit</li>
+            <li>Econometrics</li><li>Time series analysis</li><li>Factor models</li><li>Feature engineering</li><li>Backtesting</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -218,8 +292,8 @@
         <p>Have a research question or a project in mind? I’d love to hear about it.</p>
       </div>
       <div class="contact-links">
-        <div class="address"><a href="mailto:raj24@iiserb.ac.in"><i class="icon mail" aria-hidden="true"></i>raj24@iiserb.ac.in</a><button type="button" class="copy js-only" id="copy" aria-label="Copy email address" title="Copy email address"><i class="icon copy" aria-hidden="true"></i></button></div>
-        <div class="socials"><a href="https://github.com/raj-srivastav28" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="https://in.linkedin.com/in/srivastav-raj" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <div class="address"><a href="mailto:raj.ads.aks@gmail.com"><i class="icon mail" aria-hidden="true"></i>raj.ads.aks@gmail.com</a><button type="button" class="copy js-only" id="copy" aria-label="Copy email address" title="Copy email address"><i class="icon copy" aria-hidden="true"></i></button></div>
+        <div class="socials"><a href="https://github.com/raj-srivastav28" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/srivastav-raj" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
         <p id="copy-result" class="copy-result" role="status" aria-live="polite"></p>
       </div>
     </section>

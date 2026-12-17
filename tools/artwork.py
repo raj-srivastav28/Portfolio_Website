@@ -477,6 +477,76 @@ def plate(w,h,base,light,seed):
     return im,d,rng
 
 
+def news_plate():
+    """An evening market paper with two columns of type and a price chart."""
+    im,d,r=plate(300,112,"#101d31","#345673",73)
+    for row in range(6):
+        y=16+16*row
+        for side in (0,212):
+            for i in range(5):
+                x=side+7+17*i+r.randrange(5)
+                mark(d,r.choice(["+",".","=","-",":"]),x,y,r.choice(["#355374","#436783"]))
+    for x,y in [(39,68),(69,19),(209,76),(237,34),(268,82)]:
+        diamond(d,x,y,"#81abb8",2)
+    # A folded sheet with a curled page edge.
+    d.rectangle((94,88,211,94),fill="#1d3245")
+    d.rectangle((109,14,207,88),fill="#0c1d2d")
+    d.rectangle((112,17,204,85),fill="#7397af")
+    d.polygon([(96,22),(192,22),(192,80),(196,86),(202,89),(101,89),(96,84)],fill="#c6d5d0",outline="#203342")
+    d.line([(97,83),(97,23),(191,23)],fill="#f8edd0",width=2)
+    d.line([(102,88),(201,88),(205,84),(205,19)],fill="#69869d",width=2)
+    d.rectangle((103,29,185,40),fill="#36546a")
+    alphabet={"N":("10001","11001","10101","10011","10001"),
+              "E":("11111","10000","11110","10000","11111"),
+              "W":("10001","10001","10101","10101","01010"),
+              "S":("01111","10000","01110","00001","11110")}
+    for j,k in enumerate("NEWS"):
+        for row,line in enumerate(alphabet[k]):
+            for col,bit in enumerate(line):
+                if bit=="1":
+                    x=118+14*j+2*col
+                    d.line((x,32+row,x+1,32+row),fill="#fdf2d3")
+    d.line((103,44,185,44),fill="#637e93")
+    d.rectangle((103,49,143,73),fill="#466883")
+    for x,y in [(107,66),(113,61),(119,64),(125,57),(131,60),(137,53)]:
+        d.rectangle((x,y,x+3,71),fill="#7bb4bf")
+    d.line([(105,64),(112,58),(119,62),(125,54),(131,57),(140,49)],fill="#ffcc7a",width=2)
+    for row in range(7):
+        x,y=150,49+row*4
+        d.line((x,y,185-r.randint(0,7),y),fill="#5b7587",width=2 if row==0 else 1)
+    for y in (78,82):
+        for x in (103,132,161):
+            d.line((x,y,x+r.randint(18,24),y),fill="#7993a0")
+    for i in range(60):
+        x,y=r.randint(98,190),r.randint(24,84)
+        if im.getpixel((x,y))==rgb("#c6d5d0"):
+            mark(d,".",x,y,"#8ea7ae")
+    im.save(OUT/"news.png",optimize=True)
+
+
+def post_plate():
+    """A sealed letter moving between signal towers."""
+    im,d,r=plate(300,112,"#1d2033","#774456",111)
+    for i in range(60):
+        x,y=r.randrange(299),r.randrange(110)
+        mark(d,r.choice([".","'","-","~"]),x,y,r.choice(["#734755","#916171","#4c3b51"]))
+    for x,y in [(51,27),(96,74),(195,36),(230,81),(143,19)]:
+        diamond(d,x,y,"#d89e8f",2)
+    for x,y,w in [(59,40,45),(33,56,51),(69,59,40),(75,67,28),(78,47,39)]:
+        d.line((x,y,x+w,y),fill="#ad7280")
+    d.rectangle((113,37,191,85),fill="#2c2132")
+    d.rectangle((111,31,189,80),fill="#ba8467",outline="#f4d29d",width=2)
+    d.polygon([(112,78),(149,50),(187,78)],fill="#deb181")
+    d.line([(113,78),(149,51),(187,78)],fill="#ffe4ae",width=2)
+    d.polygon([(111,33),(189,33),(151,64)],fill="#93534d")
+    d.polygon([(111,32),(189,32),(151,60)],fill="#f3cfa1")
+    d.line([(111,32),(189,32)],fill="#ffedbf",width=2)
+    for radius,c in [(10,"#743c40"),(9,"#b04a40"),(7,"#ea7855"),(6,"#c35841")]:
+        d.ellipse((150-radius,58-radius,150+radius,58+radius),fill=c)
+    d.polygon([(150,53),(153,58),(150,63),(147,58)],fill="#ffd193")
+    im.save(OUT/"outreach.png",optimize=True)
+
+
 def market_plate():
     w,h=300,112
     im,d,r=plate(w,h,"#102024","#2b4c44",41)
@@ -591,6 +661,8 @@ if __name__=="__main__":
     OUT.mkdir(parents=True,exist_ok=True)
     for phase in LIGHT:
         create_world(phase)
+    news_plate()
+    post_plate()
     market_plate()
     crystal_plate()
     map_plate()

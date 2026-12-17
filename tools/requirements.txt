@@ -1,3 +1,2 @@
 Pillow
 fonttools
-reportlab

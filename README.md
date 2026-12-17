@@ -1,6 +1,8 @@
 # Raj’s Realm
 
-Raj Srivastav’s ASCII portfolio. It includes the interactive meadow, three project quests, character sheet, contact links and downloadable résumé. The site runs as plain HTML, CSS and JavaScript. Fonts, artwork and the PDF are bundled. Hosting requires only a static file server.
+Raj Srivastav’s ASCII portfolio. It includes the interactive meadow, three research projects, two campus roles, character sheet, contact links and downloadable résumé. The site runs as plain HTML, CSS and JavaScript. Fonts, artwork and the PDF are bundled. Hosting requires only a static file server.
+
+**Privacy** — This archive contains the full résumé, including the phone number and email address. The static files contain no login system. Keep the repository and host private for personal use. If you publish the site publicly, anyone with its URL can read the page and download the résumé.
 
 ## Try it locally
 
@@ -31,12 +33,13 @@ To adjust the schedule, edit the four `start` values in `theme.js`. They are min
 
 Hover over the green-cloaked character beside the fire, tap it on a phone or reach it with Tab. The portrait on the character sheet offers the same treat. Choose **Take one** for a toasted marshmallow. **No thanks**, Escape or a click outside closes the invitation.
 
-Choose **Side quests** in the quest log to see both research projects. Open a card for field notes, a link to the corresponding GitHub repository and a short puzzle. Each incorrect choice offers a hint. A solved card keeps its check mark until you reload the page.
+Choose **Side quests** to open the three research projects. Each has field notes, a GitHub link and a short puzzle. A wrong answer reveals a hint. A solved card keeps its check mark until the page reloads.
 
-- [NIFTY 50 Market Regimes](https://github.com/raj-srivastav28/Market_Regime_Detection) asks how an intraday risk rule sizes a position. The figures refer to the original in-sample backtest before costs.
-- [QAOA Portfolio Constructor](https://github.com/raj-srivastav28/qaoa_portfolio) asks how many four-stock portfolios can be drawn from twelve stocks. The figures refer to the Qiskit simulation.
+- [Stock Market News Prediction](https://github.com/raj-srivastav28/STOCK-MARKET-NEWS-PREDICTION) asks how volatility affects a stock’s weight. The performance figures are historical backtest results before costs.
+- [NIFTY 50 Market Regime Detection](https://github.com/raj-srivastav28/Market_Regime_Detection) asks how much of a position to keep during market stress. The notes discuss look-ahead bias in the original test.
+- [QAOA Portfolio Optimization](https://github.com/raj-srivastav28/qaoa_portfolio) asks how many portfolios you can form by picking four of twelve stocks. The results come from noiseless simulations.
 
-The project notes and questions are bundled in the page. Both puzzles work offline. Only opening the repository links requires a connection.
+Choose **Campus** to see Coordinator at Arbitrage and Head of Outreach & PR at the Computing and Networking Council. The **Character** section includes Raj’s degree, running profile, research experience, achievements and tools. The field notes and puzzles work offline.
 
 ## Upload to GitHub
 
@@ -56,7 +59,7 @@ The included `.nojekyll` file tells Pages to serve the static files directly. [G
 
 ### Update an existing copy
 
-Replace the previous site files with the contents of this archive. Include the new marshmallow illustration in the assets folder, along with the four scenery images. If your host caches the old CSS or scripts, refresh its cache after uploading.
+Replace the previous site files with the contents of this archive. Include all assets, particularly the updated résumé, newspaper and envelope artwork, marshmallows and four landscape images. If your host caches the old CSS or scripts, refresh its cache after uploading.
 
 ## Use another host
 
@@ -71,15 +74,16 @@ Upload the folder containing `index.html` to your static host. For a host that i
 | Time schedule, automatic switching and previews | `theme.js` |
 | Sun, moon, stars, birds, grass, wind and touch response | `world.js` |
 | Character dialogue, puzzles, navigation, dialogs, filters, audio and email copying | `interface.js` |
-| Résumé download | Replace `assets/Raj_Srivastav_Resume.pdf` or edit `tools/resume.py` and regenerate it |
+| Résumé download | Replace `assets/Raj_Srivastav_Resume.pdf` or run `py tools/resume.py path/to/new-resume.pdf` |
 | Landscape, character and quest illustrations | `tools/artwork.py` |
 | Pixel lettering, icons and web fonts | `tools/type_and_icons.py` |
 
-To regenerate the included artwork, fonts or PDF, install the optional Python tools and run the script for the asset you changed. Run these commands in the extracted folder. The scripts write into `assets/`. The original font files and their licences are under `tools/font-sources/`.
+To regenerate the included artwork or fonts, install the optional Python tools and run the script for the asset you changed. Run these commands in the extracted folder. The scripts write into `assets/`. The original font files and their licences are under `tools/font-sources/`.
 
 ```sh
 py -m pip install -r tools/requirements.txt
 py tools/artwork.py
 py tools/type_and_icons.py
-py tools/resume.py
 ```
+
+The PDF is the supplied résumé. The optional `py tools/resume.py` command checks the bundled file without changing it. Add the path to a different PDF to replace it. After replacing the résumé, edit the on-page text separately in `index.html`. To update the address, change both the visible email and the `mailto:` link. The copy button reads that visible text.
