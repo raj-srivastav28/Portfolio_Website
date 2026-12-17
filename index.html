@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-IN" data-phase="night">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10141d">
+  <meta name="description" content="Explore Raj Srivastav’s ASCII base camp. A BS Economics student at IISER Bhopal working on market regimes, factor research and quantum portfolio optimisation.">
+  <title>Raj’s Realm — Raj Srivastav</title>
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="preload" href="assets/fonts/camp-display.woff" as="font" type="font/woff" crossorigin>
+  <script src="theme.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <script src="world.js" defer></script>
+  <script src="interface.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to portfolio</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#camp" aria-label="Raj’s Realm, base camp">
+        <img src="assets/firemark.png" width="30" height="33" alt="">
+        <span>Raj’s Realm</span>
+      </a>
+      <nav id="navigation" class="primary-nav" aria-label="Main navigation">
+        <a href="#camp" aria-current="location"><i class="icon tent" aria-hidden="true"></i>Base camp</a>
+        <a href="#quests"><i class="icon scroll" aria-hidden="true"></i>Quest log</a>
+        <a href="#character"><i class="icon character" aria-hidden="true"></i>Character</a>
+        <a href="#contact"><i class="icon mail" aria-hidden="true"></i>Contact</a>
+      </nav>
+      <div class="header-tools">
+        <div class="time-picker js-only" id="time-picker">
+          <button class="time-toggle" type="button" id="time-toggle" aria-expanded="false" aria-controls="time-options" aria-label="Time of day">
+            <svg class="sky-icon" aria-hidden="true" viewBox="0 0 20 20"><path id="time-icon"></path></svg>
+            <span id="time-label">Night</span><span class="chevron" aria-hidden="true"></span>
+          </button>
+          <div class="time-options" id="time-options" role="group" aria-labelledby="time-heading" hidden>
+            <p id="time-heading" class="eyebrow">Time of day</p>
+          </div>
+        </div>
+        <button type="button" class="sound-button js-only" id="sound" aria-pressed="false" aria-label="Camp sound" title="Turn camp sound on">
+          <i class="icon mute" aria-hidden="true"></i><span id="sound-label">Sound off</span>
+        </button>
+        <button type="button" class="menu-button js-only" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><i class="icon menu" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <section class="camp" id="camp" aria-labelledby="hero-name">
+      <div class="hero">
+        <div class="world" id="world" aria-hidden="true">
+          <img class="landscape" data-landscape="morning" src="assets/overworld-morning.png" width="900" height="340" alt="">
+          <img class="landscape" data-landscape="day" src="assets/overworld-day.png" width="900" height="340" alt="">
+          <img class="landscape" data-landscape="sunset" src="assets/overworld-sunset.png" width="900" height="340" alt="">
+          <img class="landscape" data-landscape="night" src="assets/overworld.png" width="900" height="340" alt="">
+          <canvas id="meadow" width="900" height="340"></canvas>
+        </div>
+        <div class="hero-shade" aria-hidden="true"></div>
+        <div class="wrap hero-wrap">
+          <div class="intro">
+            <p class="eyebrow player-tag"><span class="pixel-diamond" aria-hidden="true"></span>Player profile</p>
+            <h1 id="hero-name"><span>Raj</span> <span>Srivastav</span></h1>
+            <p class="hero-role">Economics <span aria-hidden="true">×</span><span class="sr-only">and</span> Quantitative Finance</p>
+            <p class="hero-bio">I study economics at IISER Bhopal, where I test trading signals and explore how markets change.</p>
+            <div class="hero-actions">
+              <a class="action gold" href="#quests"><i class="icon book" aria-hidden="true"></i>Explore quests</a>
+              <a class="action outline" href="assets/Raj_Srivastav_Resume.pdf" download="Raj_Srivastav_Resume.pdf" aria-label="Download résumé"><i class="icon download" aria-hidden="true"></i><span class="cv-long">Download résumé</span><span class="cv-short">Résumé PDF</span></a>
+            </div>
+          </div>
+        </div>
+        <div class="encounter scout" id="camper" hidden>
+          <button type="button" class="talk-target" aria-label="Talk to Raj by the campfire" aria-expanded="false">
+            <svg class="chat-mark" viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true">
+              <path fill="#25222b" d="M2 0h18v2h2v10h-2v2h-6v2h-2v2H9v-4H2v-2H0V2h2z"/>
+              <path fill="#fff3cf" d="M2 2h18v10h-8v2h-1v-2H2z"/>
+              <path fill="#352a26" d="M5 6h2v2H5zm5 0h2v2h-2zm5 0h2v2h-2z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="zone-bar">
+        <div class="wrap zone-inner">
+          <p class="place"><i class="icon pin" aria-hidden="true"></i><strong>Base Camp</strong><span class="zone-divider" aria-hidden="true">/</span><span>Bhopal, India</span></p>
+          <div class="wind-tools js-only">
+            <button class="wind-button" type="button" id="gust" title="Send a gust through the grass"><i class="icon wind" aria-hidden="true"></i><span class="wind-long">Brush the grass</span><span class="wind-short">Gust</span></button>
+            <button class="motion-button" type="button" aria-label="Pause scene animation" title="Pause scene animation" id="motion"><i class="icon pause" aria-hidden="true"></i></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quests" class="section quests wrap" aria-labelledby="quest-title">
+      <div class="section-top">
+        <div>
+          <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Selected work</p>
+          <h2 id="quest-title">Quest log</h2>
+        </div>
+        <div class="filters js-only" aria-label="Filter quests" role="group">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="research" aria-pressed="false">Side quests</button>
+          <button type="button" data-filter="campus" aria-pressed="false">Campus</button>
+        </div>
+      </div>
+      <p class="sr-only" id="filter-result" role="status" aria-live="polite"></p>
+      <div class="quest-grid">
+        <details class="quest-card sage" data-category="research" id="market-quest">
+          <summary>
+            <img class="quest-art" src="assets/market.png" width="300" height="112" alt="">
+            <span class="card-copy">
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quant research</span>
+              <strong class="card-title">NIFTY 50 Market Regimes</strong>
+              <span class="card-description">Can a risk switch protect a momentum strategy when the market turns volatile?</span>
+              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+            </span>
+          </summary>
+          <div class="field-content">
+            <h3>How I measured stress</h3>
+            <p>I aligned NIFTY 50 spot, futures and options data across 228,614 minutes. A Kalman filter smoothed price drift. I then used six signals to identify five market states and ranked them by hedging demand and dealer stress.</p>
+            <h3>What the switch cost</h3>
+            <p>My strategy followed the previous minute’s price move. Pausing trades avoided ₹3,496 in losses but missed ₹13,391 in gains. The original backtest used the same data for training and evaluation, and excluded trading costs.</p>
+            <p class="methods">Python · Polars · Hidden Markov model</p>
+            <a class="detail-link" href="https://github.com/raj-srivastav28/Market_Regime_Detection" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View market model on GitHub</a>
+            <section class="challenge" hidden>
+              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Size the trade</h3>
+              <p>After three minutes of stress, my rule cuts exposure in a straight line from full at 45% crash probability to zero at 95%. At 70%, how much stays invested?</p>
+              <div class="answers" role="group" aria-label="Choose the remaining exposure">
+                <button type="button" data-hint="The switch only exits completely at 95%. Try again.">0%</button>
+                <button type="button" data-solution="70% is halfway between 45% and 95%, so half the position stays open.">50%</button>
+                <button type="button" data-hint="70% is the crash probability. Look for the midpoint of the exposure range.">70%</button>
+              </div>
+              <p class="feedback" role="status"></p>
+            </section>
+          </div>
+        </details>
+        <details class="quest-card lilac" data-category="research" id="quantum-quest">
+          <summary>
+            <img class="quest-art" src="assets/quantum.png" width="300" height="112" alt="">
+            <span class="card-copy">
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quantum finance</span>
+              <strong class="card-title">QAOA Portfolio Constructor</strong>
+              <span class="card-description">Which four of twelve NIFTY 50 stocks best balance risk and return?</span>
+              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+            </span>
+          </summary>
+          <div class="field-content">
+            <h3>Four stocks, equal weights</h3>
+            <p>For Qiskit Fall Fest 2026 at IISER Bhopal, I built a quantum circuit to select four stocks from twelve. I used 2024–25 prices to estimate risk and return, then checked every possible selection to find the best portfolio.</p>
+            <h3>What the simulation found</h3>
+            <p>With two layers, the QAOA circuit picked exactly four stocks in 60.3% of samples. Just 0.123% matched the best portfolio. Three classical methods found it in milliseconds on this problem.</p>
+            <p class="methods">Python · Qiskit · QAOA · Classical benchmarks</p>
+            <a class="detail-link" href="https://github.com/raj-srivastav28/qaoa_portfolio" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View portfolio code on GitHub</a>
+            <section class="challenge" hidden>
+              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Count the portfolios</h3>
+              <p>Choose exactly four different stocks from twelve. Each gets the same weight. How many distinct portfolios can you build?</p>
+              <div class="answers" role="group" aria-label="Choose the portfolio count">
+                <button type="button" data-hint="That counts every possible subset, even the empty portfolio. Keep only groups of four.">4,096</button>
+                <button type="button" data-hint="That counts the same four stocks in different orders. Divide by the 24 ways to arrange them.">11,880</button>
+                <button type="button" data-solution="Order makes no difference. Dividing 12 × 11 × 10 × 9 by 4 × 3 × 2 × 1 gives 495 portfolios.">495</button>
+              </div>
+              <p class="feedback" role="status"></p>
+            </section>
+          </div>
+        </details>
+        <details class="quest-card copper" data-category="campus" id="arbitrage-quest">
+          <summary>
+            <img class="quest-art" src="assets/campus.png" width="300" height="112" alt="">
+            <span class="card-copy">
+              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Campus leadership</span>
+              <strong class="card-title">Arbitrage at Armageddon</strong>
+              <span class="card-description">Planning a student finance programme that turns market concepts into games.</span>
+              <span class="card-action">Read field notes <i class="icon plus" aria-hidden="true"></i></span>
+            </span>
+          </summary>
+          <div class="field-content">
+            <h3>My role</h3>
+            <p>As a coordinator of Arbitrage at IISER Bhopal, I helped plan the club’s Armageddon programme and prepare its event budget.</p>
+            <h3>The programme</h3>
+            <p>We proposed a guest talk, an Estimathon, a simulated online trading competition and Market Maestro with the Coding Club. Each gives students a different way to work with uncertainty, from estimating an unfamiliar quantity to allocating virtual capital.</p>
+            <h3>Behind the scenes</h3>
+            <p>The budget links each request to a specific part of the experience, including speaker travel, refreshments for the Estimathon and prize money for the trading event.</p>
+            <p class="methods">Event planning · Budgeting · Student coordination</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="character-zone" id="character" aria-labelledby="character-title">
+      <div class="wrap character-layout">
+        <div class="character-intro">
+          <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>About me</p>
+          <h2 id="character-title">Character sheet</h2>
+          <div class="character-id">
+            <div class="encounter portrait" id="portrait">
+              <button class="talk-target" type="button" aria-label="Talk to Raj" aria-expanded="false" disabled>
+                <img src="assets/wanderer.png" width="80" height="84" alt="A green-cloaked pixel adventurer" loading="lazy">
+              </button>
+            </div>
+            <div class="character-text"><strong>Raj Srivastav</strong><span>BS Economics</span><span>IISER Bhopal · India</span></div>
+          </div>
+          <p>I like questions I can put to a test. In finance, that means following a trading idea from its economic intuition through to the prices and costs it would actually face.</p>
+        </div>
+        <div class="character-record">
+          <h3>Education &amp; experience</h3>
+          <dl class="record-list">
+            <div><dt>Education</dt><dd><strong>BS Economics</strong><span>IISER Bhopal · 2024 batch</span></dd></div>
+            <div><dt>Research</dt><dd><strong>Equity signals &amp; portfolio construction</strong><span>Factor research in WorldQuant BRAIN and experiments with QAOA.</span></dd></div>
+            <div><dt>Leadership</dt><dd><strong>Arbitrage &amp; Computing and Networking Council</strong><span>Club coordinator at Arbitrage and core committee member of the council.</span></dd></div>
+          </dl>
+          <h3 class="toolkit-label">Research toolkit</h3>
+          <ul class="toolkit"><li>Python</li><li>Stata</li><li>Qiskit</li><li>Econometrics</li><li>Backtesting</li><li>Factor modelling</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="wrap contact" aria-labelledby="contact-title">
+      <div>
+        <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Contact</p>
+        <h2 id="contact-title">Meet at the campfire</h2>
+        <p>Have a research question or a project in mind? I’d love to hear about it.</p>
+      </div>
+      <div class="contact-links">
+        <div class="address"><a href="mailto:raj24@iiserb.ac.in"><i class="icon mail" aria-hidden="true"></i>raj24@iiserb.ac.in</a><button type="button" class="copy js-only" id="copy" aria-label="Copy email address" title="Copy email address"><i class="icon copy" aria-hidden="true"></i></button></div>
+        <div class="socials"><a href="https://github.com/raj-srivastav28" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="https://in.linkedin.com/in/srivastav-raj" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+        <p id="copy-result" class="copy-result" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span><img src="assets/firemark.png" alt="" width="18" height="20">Raj’s Realm</span><a href="#camp">Return to camp</a></div></footer>
+
+  <template id="camp-speech">
+    <div class="speech" role="group" aria-label="Raj at the campfire" hidden>
+      <div class="speech-line">
+        <img class="treat" src="assets/marshmallows.svg" width="42" height="42" alt="">
+        <p class="offer">I<span> brought marshmallows. <br>Want one?</span></p>
+        <p class="reward" role="status" hidden><strong>+1 Marshmallow</strong>Careful, it’s hot!</p>
+      </div>
+      <div class="speech-actions">
+        <button type="button" class="take gold">Take one</button>
+        <button type="button" class="decline">No thanks</button>
+      </div>
+    </div>
+  </template>
+
+  <dialog class="quest-dialog" id="quest-dialog" aria-labelledby="dialog-title">
+    <button type="button" class="dialog-close" aria-label="Close field notes" autofocus><i class="icon close" aria-hidden="true"></i></button>
+    <div id="dialog-content"></div>
+    <button type="button" class="dialog-return"><i class="icon book" aria-hidden="true"></i>Back to quest log</button>
+  </dialog>
+  <span id="sound-status" class="sr-only" role="status" aria-live="polite"></span>
+</body>
+</html>

@@ -1,0 +1,85 @@
+# Raj’s Realm
+
+Raj Srivastav’s ASCII portfolio. It includes the interactive meadow, three project quests, character sheet, contact links and downloadable résumé. The site runs as plain HTML, CSS and JavaScript. Fonts, artwork and the PDF are bundled. Hosting requires only a static file server.
+
+## Try it locally
+
+Extract the ZIP into a folder and open `index.html`. To preview over HTTP on Windows, open a terminal in that folder and run the command below. On macOS or Linux, use `python3` in place of `py`.
+
+```sh
+py -m http.server 8000 --bind 127.0.0.1
+```
+
+Open [localhost:8000](http://localhost:8000). Move the pointer or a fingertip through the foreground grass. Select a quest to read its field notes, or choose **Download résumé** to open the PDF download.
+
+## Time of day
+
+**Auto** follows each visitor’s device clock. It works offline and needs no location permission. The palette, sky, meadow and controls update together, even when a page stays open. The sun or moon moves as the hours pass.
+
+| Local time | Scene |
+| --- | --- |
+| 05:00 to 09:00 | Morning with warm light and a pale gold sky |
+| 09:00 to 17:00 | Day with blue skies and a green meadow |
+| 17:00 to 20:00 | Sunset with amber grass and violet hills |
+| 20:00 to 05:00 | Night with a crescent moon, stars and fireflies |
+
+Select the sky icon beside the sound control to preview a scene. Select **Auto** or reload the page to resume clock-based changes. The pause control stops ambient motion. People who prefer reduced motion start with a still scene and can still use the time picker.
+
+To adjust the schedule, edit the four `start` values in `theme.js`. They are minutes after midnight, in ascending order. For example, use `6*60+30` to start the morning at 06:30. The menu times update from the same values.
+
+## Campfire and side quests
+
+Hover over the green-cloaked character beside the fire, tap it on a phone or reach it with Tab. The portrait on the character sheet offers the same treat. Choose **Take one** for a toasted marshmallow. **No thanks**, Escape or a click outside closes the invitation.
+
+Choose **Side quests** in the quest log to see both research projects. Open a card for field notes, a link to the corresponding GitHub repository and a short puzzle. Each incorrect choice offers a hint. A solved card keeps its check mark until you reload the page.
+
+- [NIFTY 50 Market Regimes](https://github.com/raj-srivastav28/Market_Regime_Detection) asks how an intraday risk rule sizes a position. The figures refer to the original in-sample backtest before costs.
+- [QAOA Portfolio Constructor](https://github.com/raj-srivastav28/qaoa_portfolio) asks how many four-stock portfolios can be drawn from twelve stocks. The figures refer to the Qiskit simulation.
+
+The project notes and questions are bundled in the page. Both puzzles work offline. Only opening the repository links requires a connection.
+
+## Upload to GitHub
+
+1. Create a repository, for example `rajs-realm`. Choose **Private** to keep a personal backup.
+2. Open the repository’s upload page. In an empty repository, choose **uploading an existing file**. In an existing repository, choose **Add file → Upload files**.
+3. Drag the **contents of the extracted folder** into the upload area, including `assets/` and `tools/`. Commit the files to the `main` branch. Check that `index.html` is visible beside `assets/` on the repository’s first page.
+
+A private repository with Pages disabled keeps this copy private. A standard personal GitHub Pages deployment makes the résumé and contact details accessible on the web. [GitHub file uploads](https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository) · [GitHub Pages visibility and publishing](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+
+### Publish with GitHub Pages
+
+1. When ready to publish, open **Settings → Pages** in the repository. GitHub Free supports Pages from public repositories.
+2. Set **Source** to **Deploy from a branch**, choose **main** and **/(root)**, then save.
+3. After deployment, use **Visit site** on the Pages settings screen. A project repository named `rajs-realm` normally appears at `https://YOUR-USERNAME.github.io/rajs-realm/`. To use your account homepage, choose the repository name `YOUR-USERNAME.github.io`.
+
+The included `.nojekyll` file tells Pages to serve the static files directly. [GitHub Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site)
+
+### Update an existing copy
+
+Replace the previous site files with the contents of this archive. Include the new marshmallow illustration in the assets folder, along with the four scenery images. If your host caches the old CSS or scripts, refresh its cache after uploading.
+
+## Use another host
+
+Upload the folder containing `index.html` to your static host. For a host that imports a Git repository, select its **Static** or **Other** preset, leave the build command empty, and set the publish directory to `.` (the repository root). Relative asset paths support domains and project subdirectories. For a manual upload, the runtime files are `index.html`, `styles.css`, `theme.js`, `world.js`, `interface.js` and the complete `assets/` folder.
+
+## Edit the site
+
+| Change | File |
+| --- | --- |
+| Marshmallow invitation, quest notes, answers, biography, skills, contact details or links | `index.html` |
+| Colours, type, layout or breakpoints | `styles.css` |
+| Time schedule, automatic switching and previews | `theme.js` |
+| Sun, moon, stars, birds, grass, wind and touch response | `world.js` |
+| Character dialogue, puzzles, navigation, dialogs, filters, audio and email copying | `interface.js` |
+| Résumé download | Replace `assets/Raj_Srivastav_Resume.pdf` or edit `tools/resume.py` and regenerate it |
+| Landscape, character and quest illustrations | `tools/artwork.py` |
+| Pixel lettering, icons and web fonts | `tools/type_and_icons.py` |
+
+To regenerate the included artwork, fonts or PDF, install the optional Python tools and run the script for the asset you changed. Run these commands in the extracted folder. The scripts write into `assets/`. The original font files and their licences are under `tools/font-sources/`.
+
+```sh
+py -m pip install -r tools/requirements.txt
+py tools/artwork.py
+py tools/type_and_icons.py
+py tools/resume.py
+```
