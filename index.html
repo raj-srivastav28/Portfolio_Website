@@ -3,302 +3,297 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10141d">
+  <meta name="theme-color" content="#07121f">
   <meta name="description" content="Explore Raj Srivastav’s research in quantitative finance and economics, from news sentiment and NIFTY 50 market regimes to quantum portfolio selection.">
   <title>Raj’s Realm — Raj Srivastav</title>
   <link rel="icon" type="image/png" href="assets/favicon.png">
-  <link rel="preload" href="assets/fonts/camp-display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/dm-sans.woff" as="font" type="font/woff" crossorigin>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <script src="world.js" defer></script>
   <script src="interface.js" defer></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to portfolio</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#camp" aria-label="Raj’s Realm, base camp">
-        <img src="assets/firemark.png" width="30" height="33" alt="">
-        <span>Raj’s Realm</span>
-      </a>
-      <nav id="navigation" class="primary-nav" aria-label="Main navigation">
-        <a href="#camp" aria-current="location"><i class="icon tent" aria-hidden="true"></i>Base camp</a>
-        <a href="#quests"><i class="icon scroll" aria-hidden="true"></i>Quest log</a>
-        <a href="#character"><i class="icon character" aria-hidden="true"></i>Character</a>
-        <a href="#contact"><i class="icon mail" aria-hidden="true"></i>Contact</a>
-      </nav>
-      <div class="header-tools">
-        <div class="time-picker js-only" id="time-picker">
-          <button class="time-toggle" type="button" id="time-toggle" aria-expanded="false" aria-controls="time-options" aria-label="Time of day">
-            <svg class="sky-icon" aria-hidden="true" viewBox="0 0 20 20"><path id="time-icon"></path></svg>
-            <span id="time-label">Night</span><span class="chevron" aria-hidden="true"></span>
-          </button>
-          <div class="time-options" id="time-options" role="group" aria-labelledby="time-heading" hidden>
-            <p id="time-heading" class="eyebrow">Time of day</p>
+  <a class="skip" href="#profile">Skip to portfolio</a>
+  <div class="world" id="world" aria-hidden="true">
+    <canvas id="meadow"></canvas>
+  </div>
+  <main id="main">
+    <section class="welcome" id="camp" aria-label="Base camp">
+      <p class="sr-only">An ASCII waterfall flows into a mountain lake. Move the pointer to stir the water and grass. Scroll to explore Raj Srivastav’s portfolio.</p>
+      <div class="encounter scout" id="camper" hidden>
+        <button type="button" class="talk-target" aria-label="Talk to Raj by the campfire" aria-expanded="false"></button>
+      </div>
+      <a class="enter" href="#profile" aria-label="Scroll to enter Raj’s portfolio"><span>scroll to enter</span><b aria-hidden="true">v</b></a>
+    </section>
+    <div class="portfolio">
+      <header class="site-header glass">
+        <div class="header-inner">
+          <a class="brand" href="#camp" aria-label="Raj’s Realm, base camp">
+            <img src="assets/firemark.png" width="30" height="33" alt="">
+            <span>Raj’s Realm</span>
+          </a>
+          <nav id="navigation" class="primary-nav" aria-label="Main navigation">
+            <a href="#profile" aria-current="location">Profile</a>
+            <a href="#quests">Quest log</a>
+            <a href="#character">Character</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <div class="header-tools">
+            <div class="time-picker js-only" id="time-picker">
+              <button class="time-toggle" type="button" id="time-toggle" aria-expanded="false" aria-controls="time-options" aria-label="Time of day">
+                <svg class="sky-icon" aria-hidden="true" viewBox="0 0 20 20"><path id="time-icon"></path></svg>
+                <span id="time-label">Night</span><span class="chevron" aria-hidden="true"></span>
+              </button>
+              <div class="time-options" id="time-options" role="group" aria-labelledby="time-heading" hidden>
+                <p id="time-heading" class="eyebrow">Time of day</p>
+              </div>
+            </div>
+            <button type="button" class="sound-button js-only" id="sound" aria-pressed="false" aria-label="Camp sound" title="Turn camp sound on">
+              <i class="icon mute" aria-hidden="true"></i><span id="sound-label">Sound off</span>
+            </button>
+            <button type="button" class="menu-button js-only" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><i class="icon menu" aria-hidden="true"></i></button>
           </div>
         </div>
-        <button type="button" class="sound-button js-only" id="sound" aria-pressed="false" aria-label="Camp sound" title="Turn camp sound on">
-          <i class="icon mute" aria-hidden="true"></i><span id="sound-label">Sound off</span>
-        </button>
-        <button type="button" class="menu-button js-only" id="menu" aria-controls="navigation" aria-expanded="false" aria-label="Open navigation"><i class="icon menu" aria-hidden="true"></i></button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <section class="camp" id="camp" aria-labelledby="hero-name">
-      <div class="hero">
-        <div class="world" id="world" aria-hidden="true">
-          <img class="landscape" data-landscape="morning" src="assets/overworld-morning.png" width="900" height="340" alt="">
-          <img class="landscape" data-landscape="day" src="assets/overworld-day.png" width="900" height="340" alt="">
-          <img class="landscape" data-landscape="sunset" src="assets/overworld-sunset.png" width="900" height="340" alt="">
-          <img class="landscape" data-landscape="night" src="assets/overworld.png" width="900" height="340" alt="">
-          <canvas id="meadow" width="900" height="340"></canvas>
-        </div>
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="wrap hero-wrap">
-          <div class="intro">
-            <p class="eyebrow player-tag"><span class="pixel-diamond" aria-hidden="true"></span>Player profile</p>
-            <h1 id="hero-name"><span>Raj</span> <span>Srivastav</span></h1>
-            <p class="hero-role">Economics <span aria-hidden="true">×</span><span class="sr-only">and</span> Quantitative Finance</p>
+      </header>
+      <section id="profile" class="profile glass" aria-labelledby="hero-name">
+        <div class="profile-layout">
+          <div>
+            <p class="eyebrow player-tag"><span class="pixel-diamond" aria-hidden="true"></span>Economics <span aria-hidden="true">×</span> Quantitative Finance</p>
+            <h1 id="hero-name">Raj<br>Srivastav</h1>
+          </div>
+          <div class="bio">
             <p class="hero-bio">I study economics at IISER Bhopal. I research equity signals at WorldQuant BRAIN and public policy at Krea University.</p>
             <div class="hero-actions">
               <a class="action gold" href="#quests"><i class="icon book" aria-hidden="true"></i>Explore quests</a>
-              <a class="action outline" href="assets/Raj_Srivastav_Resume.pdf" download="Raj_Srivastav_Resume.pdf" aria-label="Download résumé"><i class="icon download" aria-hidden="true"></i><span class="cv-long">Download résumé</span><span class="cv-short">Résumé PDF</span></a>
+              <a class="action outline" href="assets/Raj_Srivastav_Resume.pdf" download="Raj_Srivastav_Resume.pdf" aria-label="Download résumé"><i class="icon download" aria-hidden="true"></i>Résumé PDF</a>
             </div>
           </div>
         </div>
-        <div class="encounter scout" id="camper" hidden>
-          <button type="button" class="talk-target" aria-label="Talk to Raj by the campfire" aria-expanded="false">
-            <svg class="chat-mark" viewBox="0 0 22 18" shape-rendering="crispEdges" aria-hidden="true">
-              <path fill="#25222b" d="M2 0h18v2h2v10h-2v2h-6v2h-2v2H9v-4H2v-2H0V2h2z"/>
-              <path fill="#fff3cf" d="M2 2h18v10h-8v2h-1v-2H2z"/>
-              <path fill="#352a26" d="M5 6h2v2H5zm5 0h2v2h-2zm5 0h2v2h-2z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-      <div class="zone-bar">
-        <div class="wrap zone-inner">
-          <p class="place"><i class="icon pin" aria-hidden="true"></i><strong>Base Camp</strong><span class="zone-divider" aria-hidden="true">/</span><span>Bhopal, India</span></p>
+        <div class="zone-inner">
+          <a class="place" href="#camp" aria-label="Back to the ASCII landscape"><i class="icon tent" aria-hidden="true"></i>Base camp</a>
+          <span class="location"><i class="icon pin" aria-hidden="true"></i>Bhopal, India</span>
           <div class="wind-tools js-only">
-            <button class="wind-button" type="button" id="gust" title="Send a gust through the grass"><i class="icon wind" aria-hidden="true"></i><span class="wind-long">Brush the grass</span><span class="wind-short">Gust</span></button>
-            <button class="motion-button" type="button" aria-label="Pause scene animation" title="Pause scene animation" id="motion"><i class="icon pause" aria-hidden="true"></i></button>
+            <button type="button" id="gust" aria-label="Send a gust through the grass" title="Send a gust through the grass"><i class="icon wind" aria-hidden="true"></i><span>Gust</span></button>
+            <button type="button" id="rain" aria-pressed="true" aria-label="Rain" title="Toggle rain"><span aria-hidden="true">///</span> Rain</button>
+            <button type="button" aria-label="Pause scene animation" title="Pause scene animation" id="motion"><i class="icon pause" aria-hidden="true"></i></button>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="quests" class="section quests wrap" aria-labelledby="quest-title">
-      <div class="section-top">
+      <section id="quests" class="section quests glass" aria-labelledby="quest-title">
+        <div class="section-top">
+          <div>
+            <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Selected work</p>
+            <h2 id="quest-title">Quest log</h2>
+          </div>
+          <div class="filters js-only" aria-label="Filter quests" role="group">
+            <button type="button" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" data-filter="research" aria-pressed="false">Side quests</button>
+            <button type="button" data-filter="campus" aria-pressed="false">Campus</button>
+          </div>
+        </div>
+        <p class="sr-only" id="filter-result" role="status" aria-live="polite"></p>
+        <div class="quest-grid">
+          <details class="quest-card azure" data-category="research" id="news-quest">
+            <summary>
+              <img class="quest-art" src="assets/news.png" width="300" height="112" alt="">
+              <span class="card-copy">
+                <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Machine learning</span>
+                <strong class="card-title">Stock Market News Prediction</strong>
+                <span class="card-description">Can news sentiment and prices help rank stocks by tomorrow’s return?</span>
+                <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+              </span>
+            </summary>
+            <div class="field-content">
+              <h3>From headlines to a ranking</h3>
+              <p>I trained a random forest with 300 trees on news sentiment and price data for ten S&amp;P 500 stocks. I compared predicted and actual next-day rankings using Spearman’s rank correlation in 60-day walk-forward tests.</p>
+              <h3>How the top five performed</h3>
+              <p>I gave less weight to more volatile stocks among the top five. Over 733 trading days from 2022 to 2024, the portfolio’s compound annual growth rate (CAGR) in the backtest was 30.07% before costs. The equal-weight benchmark grew at 27.24% a year.</p>
+              <p class="methods">scikit-learn · pandas · Natural language processing</p>
+              <a class="detail-link" href="https://github.com/raj-srivastav28/STOCK-MARKET-NEWS-PREDICTION" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View news model on GitHub</a>
+              <section class="challenge" hidden>
+                <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Weigh the risk</h3>
+                <p>I weight each stock by the inverse of its volatility. Stock A is twice as volatile as stock B. How much weight should A get compared with B?</p>
+                <div class="answers" role="group" aria-label="Choose stock A’s relative weight">
+                  <button type="button" data-solution="Doubling volatility halves the weight. If B gets 20% of the portfolio, A gets 10%.">Half</button>
+                  <button type="button" data-hint="Equal weights would ignore the difference in volatility. Try again.">Same</button>
+                  <button type="button" data-hint="An inverse weight gets smaller as volatility rises. Try again.">Twice</button>
+                </div>
+                <p class="feedback" role="status"></p>
+              </section>
+            </div>
+          </details>
+          <details class="quest-card sage" data-category="research" id="market-quest">
+            <summary>
+              <img class="quest-art" src="assets/market.png" width="300" height="112" alt="">
+              <span class="card-copy">
+                <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quant research</span>
+                <strong class="card-title">NIFTY 50 Market Regime Detection</strong>
+                <span class="card-description">Does trading less during market stress reduce a momentum strategy’s drawdown?</span>
+                <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+              </span>
+            </summary>
+            <div class="field-content">
+              <h3>Measuring market stress</h3>
+              <p>I combined 228,614 one-minute bars of NIFTY 50 spot, futures and options data. I used a Kalman filter and a five-state Gaussian hidden Markov model to classify market stress.</p>
+              <h3>What changed with position size?</h3>
+              <p>Adjusting exposure based on the market regime made little difference to drawdown. I also found look-ahead bias. Fitting the model to the full sample let later observations influence earlier decisions.</p>
+              <p class="methods">Polars · hmmlearn · FilterPy</p>
+              <a class="detail-link" href="https://github.com/raj-srivastav28/Market_Regime_Detection" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View market model on GitHub</a>
+              <section class="challenge" hidden>
+                <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Size the trade</h3>
+                <p>After three minutes of stress, my rule cuts exposure in a straight line from full at 45% crash probability to zero at 95%. At 70%, how much stays invested?</p>
+                <div class="answers" role="group" aria-label="Choose the remaining exposure">
+                  <button type="button" data-hint="The switch only exits completely at 95%. Try again.">0%</button>
+                  <button type="button" data-solution="70% is halfway between 45% and 95%, so half the position stays open.">50%</button>
+                  <button type="button" data-hint="70% is the crash probability. Look for the midpoint of the exposure range.">70%</button>
+                </div>
+                <p class="feedback" role="status"></p>
+              </section>
+            </div>
+          </details>
+          <details class="quest-card lilac" data-category="research" id="quantum-quest">
+            <summary>
+              <img class="quest-art" src="assets/quantum.png" width="300" height="112" alt="">
+              <span class="card-copy">
+                <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quantum finance</span>
+                <strong class="card-title">QAOA Portfolio Optimization</strong>
+                <span class="card-description">Which four of twelve NIFTY 50 stocks best balance risk and return?</span>
+                <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+              </span>
+            </summary>
+            <div class="field-content">
+              <h3>Choosing four stocks</h3>
+              <p>I used Qiskit to encode a mean-variance portfolio problem for the Quantum Approximate Optimization Algorithm (QAOA). I checked all 4,096 possible subsets of twelve stocks and compared QAOA with four classical methods.</p>
+              <h3>What changed with circuit depth?</h3>
+              <p>I simulated three circuit depths without noise. With one layer, 44.7% of samples contained exactly four stocks. With three, that rose to 61.6%. The test measures how often a sample met the four-stock rule.</p>
+              <p class="methods">Qiskit · NumPy · SciPy</p>
+              <a class="detail-link" href="https://github.com/raj-srivastav28/qaoa_portfolio" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View portfolio code on GitHub</a>
+              <section class="challenge" hidden>
+                <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Count the portfolios</h3>
+                <p>Choose exactly four different stocks from twelve. Each gets the same weight. How many distinct portfolios can you build?</p>
+                <div class="answers" role="group" aria-label="Choose the portfolio count">
+                  <button type="button" data-hint="That counts every possible subset, even the empty portfolio. Keep only groups of four.">4,096</button>
+                  <button type="button" data-hint="That counts the same four stocks in different orders. Divide by the 24 ways to arrange them.">11,880</button>
+                  <button type="button" data-solution="Order makes no difference. Dividing 12 × 11 × 10 × 9 by 4 × 3 × 2 × 1 gives 495 portfolios.">495</button>
+                </div>
+                <p class="feedback" role="status"></p>
+              </section>
+            </div>
+          </details>
+          <details class="quest-card copper" data-category="campus" id="arbitrage-quest">
+            <summary>
+              <img class="quest-art" src="assets/campus.png" width="300" height="112" alt="">
+              <span class="card-copy">
+                <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Jun 2026 – Present</span>
+                <strong class="card-title">Coordinator at Arbitrage</strong>
+                <span class="card-description">I organise quantitative finance workshops and industry talks for students at IISER Bhopal.</span>
+                <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+              </span>
+            </summary>
+            <div class="field-content">
+              <h3>Arbitrage Quant Club · IISER Bhopal</h3>
+              <p>As coordinator, I organise workshops where students can explore quantitative finance. I also arrange talks with industry professionals so students can ask how they use these methods at work.</p>
+              <p class="methods">Quantitative finance · Workshops · Industry talks</p>
+            </div>
+          </details>
+          <details class="quest-card rose" data-category="campus" id="outreach-quest">
+            <summary>
+              <img class="quest-art" src="assets/outreach.png" width="300" height="112" alt="">
+              <span class="card-copy">
+                <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Oct 2025 – Apr 2026</span>
+                <strong class="card-title">Head of Outreach &amp; PR</strong>
+                <span class="card-description">I led publicity for technical events at IISER Bhopal’s Computing and Networking Council.</span>
+                <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
+              </span>
+            </summary>
+            <div class="field-content">
+              <h3>Computing and Networking Council · IISER Bhopal</h3>
+              <p>I led publicity for the council’s technical events. I coordinated outreach to industry professionals and student clubs to bring them into the campus programme.</p>
+              <p class="methods">Public relations · Technical events · Student outreach</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section class="character-zone glass" id="character" aria-labelledby="character-title">
+        <div class="character-layout">
+          <div class="character-intro">
+            <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>About me</p>
+            <h2 id="character-title">Character sheet</h2>
+            <div class="character-id">
+              <div class="encounter portrait" id="portrait">
+                <button class="talk-target" type="button" aria-label="Talk to Raj" aria-expanded="false" disabled>
+                  <img src="assets/wanderer.png" width="80" height="84" alt="A green-cloaked pixel adventurer" loading="lazy">
+                </button>
+              </div>
+              <div class="character-text">
+                <strong>Raj Srivastav</strong>
+                <span>BS Economics · IISER Bhopal</span>
+                <span>2024 – 2028</span>
+                <span>Minor in Data Science and Engineering</span>
+              </div>
+            </div>
+            <p class="runner">When I'm not exploring markets or working with data, you'll probably find me out running. I enjoy long-distance running, with a current 10K personal record of <strong><time datetime="PT1H4M10S">1:04:10</time></strong>. For me, running is about consistency, patience, and pushing my limits.</p>
+            <h3 class="awards-label">Achievements</h3>
+            <ul class="awards">
+              <li><strong>IBM Qiskit Fall Fest Hackathon 2026</strong><span>Second runner-up with Team Qt at IISER Bhopal.</span></li>
+              <li><strong>International Quant Championship 2025</strong><span>Stage 1 · 1,322 of 76,000+ (top 2%)</span><span>Stage 2 · 1,925 of 8,000</span></li>
+              <li><strong>Global Alpha Competition 2025</strong><span>Ranked 329 of 4,000 participants.</span></li>
+            </ul>
+          </div>
+          <div class="character-record">
+            <h3>Research experience</h3>
+            <dl class="record-list">
+              <div>
+                <dt>WorldQuant BRAIN<span>May 2025 – Present</span></dt>
+                <dd>
+                  <strong>Research Consultant (part-time)</strong>
+                  <span>I develop equity signals in Python and test turnover and drawdown across markets. In backtests, the signals averaged a Sharpe ratio of 1.8 with BRAIN fitness above 1.0.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>Krea University<span>Oct 2026 – Present</span></dt>
+                <dd>
+                  <strong>Research Assistant</strong>
+                  <span>With Dr Rohan Ravindra Gudibande, I build datasets and design econometric studies of public policy. I examine which assumptions support causal conclusions.</span>
+                </dd>
+              </div>
+              <div>
+                <dt>AQUA (Advanced Quantitative Analytics)<span>Aug 2025 – Jun 2026</span></dt>
+                <dd>
+                  <strong>Quantitative Researcher Intern</strong>
+                  <span>I compared CAPM and Fama–French factor models with LSTM networks for return prediction. I tested an equity strategy on the 50 largest S&amp;P 500 stocks.</span>
+                </dd>
+              </div>
+            </dl>
+            <h3 class="toolkit-label">Research toolkit</h3>
+            <ul class="toolkit">
+              <li>Python</li><li>SQL</li><li>R</li><li>C++</li><li>NumPy</li><li>pandas</li><li>Polars</li><li>SciPy</li><li>Git</li>
+              <li>scikit-learn</li><li>TensorFlow</li><li>statsmodels</li><li>hmmlearn</li><li>NLP</li><li>Qiskit</li>
+              <li>Econometrics</li><li>Time series analysis</li><li>Factor models</li><li>Feature engineering</li><li>Backtesting</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="contact glass" aria-labelledby="contact-title">
         <div>
-          <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Selected work</p>
-          <h2 id="quest-title">Quest log</h2>
+          <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Contact</p>
+          <h2 id="contact-title">Meet at the campfire</h2>
+          <p>Have a research question or a project in mind? I’d love to hear about it.</p>
         </div>
-        <div class="filters js-only" aria-label="Filter quests" role="group">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" data-filter="research" aria-pressed="false">Side quests</button>
-          <button type="button" data-filter="campus" aria-pressed="false">Campus</button>
+        <div class="contact-links">
+          <div class="address"><a href="mailto:raj.ads.aks@gmail.com"><i class="icon mail" aria-hidden="true"></i>raj.ads.aks@gmail.com</a><button type="button" class="copy js-only" id="copy" aria-label="Copy email address" title="Copy email address"><i class="icon copy" aria-hidden="true"></i></button></div>
+          <div class="socials"><a href="https://github.com/raj-srivastav28" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/srivastav-raj" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+          <p id="copy-result" class="copy-result" role="status" aria-live="polite"></p>
         </div>
-      </div>
-      <p class="sr-only" id="filter-result" role="status" aria-live="polite"></p>
-      <div class="quest-grid">
-        <details class="quest-card azure" data-category="research" id="news-quest">
-          <summary>
-            <img class="quest-art" src="assets/news.png" width="300" height="112" alt="">
-            <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Machine learning</span>
-              <strong class="card-title">Stock Market News Prediction</strong>
-              <span class="card-description">Can news sentiment and prices help rank stocks by tomorrow’s return?</span>
-              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
-            </span>
-          </summary>
-          <div class="field-content">
-            <h3>From headlines to a ranking</h3>
-            <p>I trained a random forest with 300 trees on news sentiment and price data for ten S&amp;P 500 stocks. I compared predicted and actual next-day rankings using Spearman’s rank correlation in 60-day walk-forward tests.</p>
-            <h3>How the top five performed</h3>
-            <p>I gave less weight to more volatile stocks among the top five. Over 733 trading days from 2022 to 2024, the portfolio’s compound annual growth rate (CAGR) in the backtest was 30.07% before costs. The equal-weight benchmark grew at 27.24% a year.</p>
-            <p class="methods">scikit-learn · pandas · Natural language processing</p>
-            <a class="detail-link" href="https://github.com/raj-srivastav28/STOCK-MARKET-NEWS-PREDICTION" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View news model on GitHub</a>
-            <section class="challenge" hidden>
-              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Weigh the risk</h3>
-              <p>I weight each stock by the inverse of its volatility. Stock A is twice as volatile as stock B. How much weight should A get compared with B?</p>
-              <div class="answers" role="group" aria-label="Choose stock A’s relative weight">
-                <button type="button" data-solution="Doubling volatility halves the weight. If B gets 20% of the portfolio, A gets 10%.">Half</button>
-                <button type="button" data-hint="Equal weights would ignore the difference in volatility. Try again.">Same</button>
-                <button type="button" data-hint="An inverse weight gets smaller as volatility rises. Try again.">Twice</button>
-              </div>
-              <p class="feedback" role="status"></p>
-            </section>
-          </div>
-        </details>
-        <details class="quest-card sage" data-category="research" id="market-quest">
-          <summary>
-            <img class="quest-art" src="assets/market.png" width="300" height="112" alt="">
-            <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quant research</span>
-              <strong class="card-title">NIFTY 50 Market Regime Detection</strong>
-              <span class="card-description">Does trading less during market stress reduce a momentum strategy’s drawdown?</span>
-              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
-            </span>
-          </summary>
-          <div class="field-content">
-            <h3>Measuring market stress</h3>
-            <p>I combined 228,614 one-minute bars of NIFTY 50 spot, futures and options data. I used a Kalman filter and a five-state Gaussian hidden Markov model to classify market stress.</p>
-            <h3>What changed with position size?</h3>
-            <p>Adjusting exposure based on the market regime made little difference to drawdown. I also found look-ahead bias. Fitting the model to the full sample let later observations influence earlier decisions.</p>
-            <p class="methods">Polars · hmmlearn · FilterPy</p>
-            <a class="detail-link" href="https://github.com/raj-srivastav28/Market_Regime_Detection" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View market model on GitHub</a>
-            <section class="challenge" hidden>
-              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Size the trade</h3>
-              <p>After three minutes of stress, my rule cuts exposure in a straight line from full at 45% crash probability to zero at 95%. At 70%, how much stays invested?</p>
-              <div class="answers" role="group" aria-label="Choose the remaining exposure">
-                <button type="button" data-hint="The switch only exits completely at 95%. Try again.">0%</button>
-                <button type="button" data-solution="70% is halfway between 45% and 95%, so half the position stays open.">50%</button>
-                <button type="button" data-hint="70% is the crash probability. Look for the midpoint of the exposure range.">70%</button>
-              </div>
-              <p class="feedback" role="status"></p>
-            </section>
-          </div>
-        </details>
-        <details class="quest-card lilac" data-category="research" id="quantum-quest">
-          <summary>
-            <img class="quest-art" src="assets/quantum.png" width="300" height="112" alt="">
-            <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Quantum finance</span>
-              <strong class="card-title">QAOA Portfolio Optimization</strong>
-              <span class="card-description">Which four of twelve NIFTY 50 stocks best balance risk and return?</span>
-              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
-            </span>
-          </summary>
-          <div class="field-content">
-            <h3>Choosing four stocks</h3>
-            <p>I used Qiskit to encode a mean-variance portfolio problem for the Quantum Approximate Optimization Algorithm (QAOA). I checked all 4,096 possible subsets of twelve stocks and compared QAOA with four classical methods.</p>
-            <h3>What changed with circuit depth?</h3>
-            <p>I simulated three circuit depths without noise. With one layer, 44.7% of samples contained exactly four stocks. With three, that rose to 61.6%. The test measures how often a sample met the four-stock rule.</p>
-            <p class="methods">Qiskit · NumPy · SciPy</p>
-            <a class="detail-link" href="https://github.com/raj-srivastav28/qaoa_portfolio" target="_blank" rel="noopener noreferrer"><i class="icon link" aria-hidden="true"></i>View portfolio code on GitHub</a>
-            <section class="challenge" hidden>
-              <h3><i class="icon compass" aria-hidden="true"></i>Side quest · Count the portfolios</h3>
-              <p>Choose exactly four different stocks from twelve. Each gets the same weight. How many distinct portfolios can you build?</p>
-              <div class="answers" role="group" aria-label="Choose the portfolio count">
-                <button type="button" data-hint="That counts every possible subset, even the empty portfolio. Keep only groups of four.">4,096</button>
-                <button type="button" data-hint="That counts the same four stocks in different orders. Divide by the 24 ways to arrange them.">11,880</button>
-                <button type="button" data-solution="Order makes no difference. Dividing 12 × 11 × 10 × 9 by 4 × 3 × 2 × 1 gives 495 portfolios.">495</button>
-              </div>
-              <p class="feedback" role="status"></p>
-            </section>
-          </div>
-        </details>
-        <details class="quest-card copper" data-category="campus" id="arbitrage-quest">
-          <summary>
-            <img class="quest-art" src="assets/campus.png" width="300" height="112" alt="">
-            <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Jun 2026 – Present</span>
-              <strong class="card-title">Coordinator at Arbitrage</strong>
-              <span class="card-description">I organise quantitative finance workshops and industry talks for students at IISER Bhopal.</span>
-              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
-            </span>
-          </summary>
-          <div class="field-content">
-            <h3>Arbitrage Quant Club · IISER Bhopal</h3>
-            <p>As coordinator, I organise workshops where students can explore quantitative finance. I also arrange talks with industry professionals so students can ask how they use these methods at work.</p>
-            <p class="methods">Quantitative finance · Workshops · Industry talks</p>
-          </div>
-        </details>
-        <details class="quest-card rose" data-category="campus" id="outreach-quest">
-          <summary>
-            <img class="quest-art" src="assets/outreach.png" width="300" height="112" alt="">
-            <span class="card-copy">
-              <span class="card-type"><span class="small-diamond" aria-hidden="true"></span>Oct 2025 – Apr 2026</span>
-              <strong class="card-title">Head of Outreach &amp; PR</strong>
-              <span class="card-description">I led publicity for technical events at IISER Bhopal’s Computing and Networking Council.</span>
-              <span class="card-action"><span>Read field notes</span><i class="icon plus" aria-hidden="true"></i></span>
-            </span>
-          </summary>
-          <div class="field-content">
-            <h3>Computing and Networking Council · IISER Bhopal</h3>
-            <p>I led publicity for the council’s technical events. I coordinated outreach to industry professionals and student clubs to bring them into the campus programme.</p>
-            <p class="methods">Public relations · Technical events · Student outreach</p>
-          </div>
-        </details>
-      </div>
-    </section>
+      </section>
+      <footer><div class="footer-inner"><span><img src="assets/firemark.png" alt="" width="18" height="20">Raj’s Realm</span><a href="#camp">Return to camp</a></div></footer>
 
-    <section class="character-zone" id="character" aria-labelledby="character-title">
-      <div class="wrap character-layout">
-        <div class="character-intro">
-          <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>About me</p>
-          <h2 id="character-title">Character sheet</h2>
-          <div class="character-id">
-            <div class="encounter portrait" id="portrait">
-              <button class="talk-target" type="button" aria-label="Talk to Raj" aria-expanded="false" disabled>
-                <img src="assets/wanderer.png" width="80" height="84" alt="A green-cloaked pixel adventurer" loading="lazy">
-              </button>
-            </div>
-            <div class="character-text">
-              <strong>Raj Srivastav</strong>
-              <span>BS Economics · IISER Bhopal</span>
-              <span>2024 – 2028</span>
-              <span>Minor in Data Science and Engineering</span>
-            </div>
-          </div>
-          <p class="runner">When I'm not exploring markets or working with data, you'll probably find me out running. I enjoy long-distance running, with a current 10K personal record of <strong><time datetime="PT1H4M10S">1:04:10</time></strong>. For me, running is about consistency, patience, and pushing my limits.</p>
-          <h3 class="awards-label">Achievements</h3>
-          <ul class="awards">
-            <li><strong>IBM Qiskit Fall Fest Hackathon 2026</strong><span>Second runner-up with Team Qt at IISER Bhopal.</span></li>
-            <li><strong>International Quant Championship 2025</strong><span>Stage 1 · 1,322 of 76,000+ (top 2%)</span><span>Stage 2 · 1,925 of 8,000</span></li>
-            <li><strong>Global Alpha Competition 2025</strong><span>Ranked 329 of 4,000 participants.</span></li>
-          </ul>
-        </div>
-        <div class="character-record">
-          <h3>Research experience</h3>
-          <dl class="record-list">
-            <div>
-              <dt>WorldQuant BRAIN<span>May 2025 – Present</span></dt>
-              <dd>
-                <strong>Research Consultant (part-time)</strong>
-                <span>I develop equity signals in Python and test turnover and drawdown across markets. In backtests, the signals averaged a Sharpe ratio of 1.8 with BRAIN fitness above 1.0.</span>
-              </dd>
-            </div>
-            <div>
-              <dt>Krea University<span>Oct 2026 – Present</span></dt>
-              <dd>
-                <strong>Research Assistant</strong>
-                <span>With Dr Rohan Ravindra Gudibande, I build datasets and design econometric studies of public policy. I examine which assumptions support causal conclusions.</span>
-              </dd>
-            </div>
-            <div>
-              <dt>AQUA (Advanced Quantitative Analytics)<span>Aug 2025 – Jun 2026</span></dt>
-              <dd>
-                <strong>Quantitative Researcher Intern</strong>
-                <span>I compared CAPM and Fama–French factor models with LSTM networks for return prediction. I tested an equity strategy on the 50 largest S&amp;P 500 stocks.</span>
-              </dd>
-            </div>
-          </dl>
-          <h3 class="toolkit-label">Research toolkit</h3>
-          <ul class="toolkit">
-            <li>Python</li><li>SQL</li><li>R</li><li>C++</li><li>NumPy</li><li>pandas</li><li>Polars</li><li>SciPy</li><li>Git</li>
-            <li>scikit-learn</li><li>TensorFlow</li><li>statsmodels</li><li>hmmlearn</li><li>NLP</li><li>Qiskit</li>
-            <li>Econometrics</li><li>Time series analysis</li><li>Factor models</li><li>Feature engineering</li><li>Backtesting</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="wrap contact" aria-labelledby="contact-title">
-      <div>
-        <p class="eyebrow chapter"><span class="short-rule" aria-hidden="true"></span>Contact</p>
-        <h2 id="contact-title">Meet at the campfire</h2>
-        <p>Have a research question or a project in mind? I’d love to hear about it.</p>
-      </div>
-      <div class="contact-links">
-        <div class="address"><a href="mailto:raj.ads.aks@gmail.com"><i class="icon mail" aria-hidden="true"></i>raj.ads.aks@gmail.com</a><button type="button" class="copy js-only" id="copy" aria-label="Copy email address" title="Copy email address"><i class="icon copy" aria-hidden="true"></i></button></div>
-        <div class="socials"><a href="https://github.com/raj-srivastav28" target="_blank" rel="noopener noreferrer">GitHub</a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/srivastav-raj" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
-        <p id="copy-result" class="copy-result" role="status" aria-live="polite"></p>
-      </div>
-    </section>
+    </div>
   </main>
-  <footer><div class="wrap footer-inner"><span><img src="assets/firemark.png" alt="" width="18" height="20">Raj’s Realm</span><a href="#camp">Return to camp</a></div></footer>
 
   <template id="camp-speech">
     <div class="speech" role="group" aria-label="Raj at the campfire" hidden>

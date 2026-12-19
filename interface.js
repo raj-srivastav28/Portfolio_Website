@@ -6,6 +6,20 @@
   const menu = $("#menu"), nav = $("#navigation");
   const navLinks = $$("a",nav);
   const sections = navLinks.map(link => $(link.hash));
+  // A single light moves across the polished border of the pane under the pointer.
+  let lightPane, pendingLight;
+  document.addEventListener("pointermove",event=>{
+    if (event.pointerType!=="mouse" || document.documentElement.classList.contains("still")) return;
+    if(pendingLight) cancelAnimationFrame(pendingLight);
+    pendingLight=requestAnimationFrame(()=>{
+      const pane=event.target.closest(".glass");
+      if(lightPane && pane!==lightPane) lightPane.style.removeProperty("--glint");
+      lightPane=pane;
+      if(!pane) return;
+      const rect=pane.getBoundingClientRect();
+      pane.style.setProperty("--glint",(event.clientX-rect.left)+"px "+(event.clientY-rect.top)+"px");
+    });
+  },{passive:true});
 
   function setMenu(open) {
     nav.classList.toggle("is-open",open);
@@ -21,7 +35,7 @@
   document.addEventListener("keydown",event=>{
     if (event.key==="Escape" && nav.classList.contains("is-open")) {setMenu(false);menu.focus();}
   });
-  matchMedia("(min-width:681px)").addEventListener("change",event=>{if(event.matches) setMenu(false);});
+  matchMedia("(min-width:801px)").addEventListener("change",event=>{if(event.matches) setMenu(false);});
 
   function activeSection() {
     const marker = $(".site-header").offsetHeight + Math.min(140,innerHeight*.18);
@@ -89,6 +103,7 @@
         if(!pinned && !(host.contains(focus) && focus.matches(":focus-visible"))) hide();
       },220);
     });
+    host.addEventListener("leave-camp",()=>hide());
     trigger.addEventListener("focus",()=>{
       if(trigger.matches(":focus-visible")) show();
     });

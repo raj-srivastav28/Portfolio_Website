@@ -21,12 +21,6 @@
   const root=document.documentElement;
   const initial=localPhase(minutes(new Date())).id;
   root.dataset.phase=initial;
-  const preload=document.createElement("link");
-  preload.rel="preload";
-  preload.as="image";
-  preload.href="assets/overworld"+(initial==="night"?"":"-"+initial)+".png";
-  document.head.append(preload);
-
   const symbols={
     auto:"M6 1h8v2H6zM4 3h2v2H4zM14 3h2v2h-2zM2 5h2v10H2zM16 5h2v10h-2zM4 15h2v2H4zM14 15h2v2h-2zM6 17h8v2H6zM9 5h2v5h3v2H9z",
     morning:"M9 1h2v4H9zM3 4h2v2H3zM15 4h2v2h-2zM7 7h6v2h2v3h4v2H1v-2h4V9h2zM4 16h12v2H4z",

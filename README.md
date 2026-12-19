@@ -1,6 +1,6 @@
-# Raj’s Realm
+# Raj’s Realm · ASCII and glass
 
-Raj Srivastav’s ASCII portfolio. It includes the interactive meadow, three research projects, two campus roles, character sheet, contact links and downloadable résumé. The site runs as plain HTML, CSS and JavaScript. Fonts, artwork and the PDF are bundled. Hosting requires only a static file server.
+Raj Srivastav’s portfolio opens at a mountain lake. It includes a glass profile, three research projects, two campus roles, a character sheet, contact links and the résumé PDF. The site runs as plain HTML, CSS and JavaScript. Fonts, artwork and the PDF are bundled. Hosting requires only a static file server.
 
 **Privacy** — This archive contains the full résumé, including the phone number and email address. The static files contain no login system. Keep the repository and host private for personal use. If you publish the site publicly, anyone with its URL can read the page and download the résumé.
 
@@ -12,7 +12,19 @@ Extract the ZIP into a folder and open `index.html`. To preview over HTTP on Win
 py -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [localhost:8000](http://localhost:8000). Move the pointer or a fingertip through the foreground grass. Select a quest to read its field notes, or choose **Download résumé** to open the PDF download.
+Open [localhost:8000](http://localhost:8000). After entering the portfolio, choose **Résumé PDF** to download the résumé.
+
+## Enter the scene
+
+The first screen is a full-window ASCII mountain lake. Move across it to shift the view. Skim the lake to leave small ripples or click it for a larger wake. Brush the foreground grass to bend nearby blades. A fingertip works too, and swiping still scrolls normally.
+
+Scroll down or choose **Scroll to enter**. The landscape keeps moving under the glass as the profile, quest log, character sheet and contact details come into view. **Base camp** or the wordmark takes you back to the lake.
+
+- **Gust** sends a wave through the meadow. **Rain** toggles the rain and its surface ripples.
+- **Pause** freezes the scene. Visitors who prefer reduced motion start paused. The time settings still work.
+- The speaker enables locally synthesised camp ambience. Sound starts off.
+
+The scene is drawn live in Canvas 2D. It uses no background video, downloaded scripts, external fonts or tracking. Browsers without JavaScript get the bundled still landscape, the résumé and expandable project notes. Browsers without backdrop blur use a denser background behind the text.
 
 ## Time of day
 
@@ -23,7 +35,7 @@ Open [localhost:8000](http://localhost:8000). Move the pointer or a fingertip th
 | 05:00 to 09:00 | Morning with warm light and a pale gold sky |
 | 09:00 to 17:00 | Day with blue skies and a green meadow |
 | 17:00 to 20:00 | Sunset with amber grass and violet hills |
-| 20:00 to 05:00 | Night with a crescent moon, stars and fireflies |
+| 20:00 to 05:00 | Night with a full moon, stars and fireflies |
 
 Select the sky icon beside the sound control to preview a scene. Select **Auto** or reload the page to resume clock-based changes. The pause control stops ambient motion. People who prefer reduced motion start with a still scene and can still use the time picker.
 
@@ -59,7 +71,7 @@ The included `.nojekyll` file tells Pages to serve the static files directly. [G
 
 ### Update an existing copy
 
-Replace the previous site files with the contents of this archive. Include all assets, particularly the updated résumé, newspaper and envelope artwork, marshmallows and four landscape images. If your host caches the old CSS or scripts, refresh its cache after uploading.
+Replace the previous site files with the contents of this archive. Include the complete assets folder. The HTML, styles and scripts work together, so replace all five root website files at the same time. If your host caches the old CSS or scripts, refresh its cache after uploading.
 
 ## Use another host
 
@@ -70,12 +82,12 @@ Upload the folder containing `index.html` to your static host. For a host that i
 | Change | File |
 | --- | --- |
 | Marshmallow invitation, quest notes, answers, biography, skills, contact details or links | `index.html` |
-| Colours, type, layout or breakpoints | `styles.css` |
+| Glass tint, blur, type, responsive layouts and breakpoints | `styles.css` |
 | Time schedule, automatic switching and previews | `theme.js` |
-| Sun, moon, stars, birds, grass, wind and touch response | `world.js` |
+| ASCII scene, sky, waterfall, water, rain, wind, traveller and pointer effects | `world.js` |
 | Character dialogue, puzzles, navigation, dialogs, filters, audio and email copying | `interface.js` |
 | Résumé download | Replace `assets/Raj_Srivastav_Resume.pdf` or run `py tools/resume.py path/to/new-resume.pdf` |
-| Landscape, character and quest illustrations | `tools/artwork.py` |
+| Still fallback landscapes, portrait and quest illustrations | `tools/artwork.py` |
 | Pixel lettering, icons and web fonts | `tools/type_and_icons.py` |
 
 To regenerate the included artwork or fonts, install the optional Python tools and run the script for the asset you changed. Run these commands in the extracted folder. The scripts write into `assets/`. The original font files and their licences are under `tools/font-sources/`.
